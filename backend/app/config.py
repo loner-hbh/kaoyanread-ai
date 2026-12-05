@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from functools import lru_cache
 from typing import Literal
@@ -5,12 +6,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = PROJECT_ROOT / "data"
+USER_ROOT = Path(os.environ.get("KAOYANREAD_HOME", PROJECT_ROOT))
+DATA_DIR = USER_ROOT / "data"
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=str(PROJECT_ROOT / ".env"),
+        env_file=str(USER_ROOT / ".env"),
         env_file_encoding="utf-8",
         extra="ignore",
     )

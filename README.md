@@ -2,7 +2,7 @@
 
 **单篇样刊体验版**提供一篇固定的原创双语文章，在线试读和 Windows 离线样刊内容相同。**完整工作台（自行部署）**支持建立自己的期刊库，并可接入模型进行实时精解与摘要批改。
 
-**[在线体验单篇样刊](https://kaoyanread-demo.pages.dev/) · [下载 Windows 离线样刊](https://github.com/loner-hbh/kaoyanread-ai/releases/download/v0.1.0/KaoyanRead-Sample-Windows-x64.zip) · [部署完整工作台](#full-workbench)**
+**[下载 Windows 完整工作台安装包](https://github.com/loner-hbh/kaoyanread-ai/releases/download/v0.1.0/KaoyanRead-Setup-x64.exe) · [在线体验单篇样刊](https://kaoyanread-demo.pages.dev/) · [下载 Windows 离线样刊](https://github.com/loner-hbh/kaoyanread-ai/releases/download/v0.1.0/KaoyanRead-Sample-Windows-x64.zip) · [部署完整工作台](#full-workbench)**
 
 | 功能 | 单篇样刊体验版（网页 / Windows） | 完整工作台（自行部署） |
 |---|---|---|
@@ -41,7 +41,16 @@ npm.cmd run preview -- --host 127.0.0.1 --port 4173
 
 <a id="full-workbench"></a>
 
-## 部署完整工作台（本地 FastAPI）
+## Windows 完整工作台（推荐）
+
+1. 在版本附件下载 **KaoyanRead-Setup-x64.exe**，运行安装程序，然后从桌面打开 **KaoyanRead AI**。安装包内含前端、Python 和本地服务，适用于 Windows 10/11 x64。
+2. 点 **开始阅读** 即可在浏览器打开原创样刊。点 **导入期刊 JSON** 可添加符合项目格式的期刊。阅读时保持启动窗口开启。
+3. 按需下载基础词库。要使用实时精解和摘要批改，在启动窗口填入自己的 Gemini 密钥，点 **测试连接**，再点 **保存并重启工作台**。可勾选每天 06:30 自动出刊，届时电脑须开机且工作台正在运行。
+4. 点 **打开数据目录** 可找到期刊、SQLite 数据库和本机配置。关闭工作台后可备份整个 `%LOCALAPPDATA%\KaoyanRead`；配置文件可能含个人密钥，请妥善保管。覆盖安装和常规卸载均保留此目录。
+
+Windows 安装版运行本机 FastAPI，提供与源码本地部署相同的阅读、导入和 AI 接口。每位读者从自己的期刊库开始。个人站的历史文章、密钥和云端定时任务均由站主管理。要从手机或 iPad 访问自己的网站，请参阅 [云部署说明](CLOUD_DEPLOY.md)。
+
+## 从源码部署完整工作台（本地 FastAPI）
 
 需要 Python 3.12、Node.js 22 和 npm。另开 PowerShell，从项目根目录执行：
 

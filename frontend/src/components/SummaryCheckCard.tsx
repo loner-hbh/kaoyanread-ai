@@ -146,7 +146,7 @@ export function SummaryCheckCard({ article, examType }: SummaryCheckCardProps) {
     return (
       <section id="summary-check-section" className="mt-12 pt-8 border-t space-y-2">
         <h2 className="text-base font-bold">读后主旨总结</h2>
-        <p className="text-sm">用两句话概括本文的主张和理由，再对照结构分析中的参考摘要。</p>
+        <p className="text-sm">本版提供参考摘要供自评。自行部署完整工作台并配置模型后，可提交中英文摘要，查看评分、纠错建议和修改记录。</p>
         <PortableAIHelp />
       </section>
     );

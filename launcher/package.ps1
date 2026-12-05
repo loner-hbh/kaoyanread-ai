@@ -27,7 +27,7 @@ Copy-Item "$goRoot\LICENSE" "$bundle\GO-LICENSE.txt"
 Copy-Item "$root\LICENSE","$root\THIRD_PARTY_NOTICES.md","$stage\site\third-party-licenses.txt" $bundle
 Copy-Item "$root\launcher\使用说明.txt" $bundle
 $null = New-Item -ItemType Directory -Force $OutputDirectory
-$zip = Join-Path (Resolve-Path $OutputDirectory) 'KaoyanRead-Windows.zip'
+$zip = Join-Path (Resolve-Path $OutputDirectory) 'KaoyanRead-Sample-Windows-x64.zip'
 Compress-Archive -LiteralPath (Get-ChildItem -LiteralPath $bundle -File).FullName -DestinationPath $zip -Force
 Get-FileHash -Algorithm SHA256 $zip
 if ((Split-Path (Resolve-Path $stage).Path -Parent) -eq ([IO.Path]::GetTempPath()).TrimEnd('\') -and (Split-Path $stage -Leaf) -match '^kaoyanread-build-[a-f0-9-]{36}$') {

@@ -1,3 +1,4 @@
+import { SampleVersions } from './SampleVersions';
 import { sampleReader } from '../portable';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -991,6 +992,13 @@ export function ReaderPane({
             className="pb-6 mb-7 border-b space-y-3"
             style={{ borderColor: 'var(--border-subtle)' }}
           >
+            {sampleReader && (
+              <div className="space-y-1">
+                <p className="text-sm font-semibold" style={{ color: 'var(--accent-primary)' }}>单篇样刊体验版 · 共 1 篇</p>
+                <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>本版仅供试读，不更新期刊，不提供实时 AI 精解或摘要评分。</p>
+                <SampleVersions />
+              </div>
+            )}
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs">
               <span
                 className="font-semibold px-2 py-0.5 rounded-md"
@@ -1033,10 +1041,10 @@ export function ReaderPane({
                   borderColor: 'var(--border-subtle)',
                   color: 'var(--accent-primary)',
                 }}
-                title="跳转到文末提交中/英文主旨总结并由 AI 严苛评分"
+                title={sampleReader ? "跳转到文末摘要练习" : "跳转到文末提交中/英文主旨总结并由 AI 严苛评分"}
               >
                 <PenLine className="w-3 h-3" />
-                <span>写总结评分</span>
+                <span>{sampleReader ? '摘要自评' : '写总结评分'}</span>
               </button>
               <a
                 href={article.source_url.split('#ed=')[0]}

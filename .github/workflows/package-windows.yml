@@ -20,6 +20,6 @@ jobs:
         shell: powershell
       - uses: actions/upload-artifact@v4
         with:
-          name: KaoyanRead-Windows
-          path: release/KaoyanRead-Windows.zip
+          name: KaoyanRead-Sample-Windows-x64
+          path: release/KaoyanRead-Sample-Windows-x64.zip
           if-no-files-found: error

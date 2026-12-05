@@ -1,3 +1,4 @@
+import { SampleVersions } from './SampleVersions';
 import { portableReader, sampleReader } from '../portable';
 import { useEffect, useState } from 'react';
 import {
@@ -91,6 +92,14 @@ export function HelpGuideModal({ open, onClose, isCloudMode }: HelpGuideModalPro
           </button>
         </div>
 
+        {sampleReader ? (
+          <div className="flex-1 scroll-pane p-5 space-y-3 text-sm">
+            <h3 className="font-semibold">单篇样刊体验版 · 共 1 篇</h3>
+            <p>轻点单词可查看文中义；选中短语或跨句文字可查看预置译文。点段落旁的喇叭可播放随刊录音。</p>
+            <p>{portableReader ? 'Windows 样刊可离线阅读，阅读时请保持启动窗口开启。' : '浏览器会在当前设备保存已读标记。'}</p>
+            <SampleVersions />
+          </div>
+        ) : (<>
         {/* 4 Tabs */}
         <div
           className="px-3 sm:px-5 py-2 border-b flex items-center gap-1.5 overflow-x-auto shrink-0 no-drag-chrome"
@@ -131,7 +140,7 @@ export function HelpGuideModal({ open, onClose, isCloudMode }: HelpGuideModalPro
           {tab === 'workflow' && (
             <div className="space-y-3">
               <p style={{ color: 'var(--text-secondary)' }}>
-                {portableReader && 'Windows 免安装版可离线阅读。保持启动窗口开启；使用同一浏览器可保留已读标记。实时 AI 需另行配置。'}{sampleReader ? '点击任意正文单词看词义，拖选短语或跨句文字看所在句译文。单词、选区和段落均可播放随刊英音或美音录音。' : '开源版附一篇原创样刊。'}先读完第一段，再点选 figure 查看它指代的数字；读完末段后，对照结构分析中的参考摘要。
+                开源版附一篇原创样刊。先读完第一段，再点选 figure 查看它指代的数字；读完末段后，对照结构分析中的参考摘要。
               </p>
 
               {[
@@ -455,6 +464,8 @@ export function HelpGuideModal({ open, onClose, isCloudMode }: HelpGuideModalPro
             </div>
           )}
         </div>
+
+        </>)}
 
         {/* Footer */}
         <div

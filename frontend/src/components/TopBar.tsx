@@ -1,3 +1,4 @@
+import { sampleReader } from '../portable';
 import {
   BookOpen,
   Calendar,
@@ -164,7 +165,7 @@ export function TopBar({
                   color: 'var(--accent-primary)',
                 }}
               >
-                AI 精读
+                {sampleReader ? '单篇样刊体验版' : 'AI 精读'}
               </span>
             </div>
           </div>

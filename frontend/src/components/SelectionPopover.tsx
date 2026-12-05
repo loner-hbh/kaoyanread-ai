@@ -1,5 +1,5 @@
 import { translateSampleSelection } from '../utils/demoReading';
-import { publicDemo, sampleReader } from '../portable';
+import { portableReader, sampleReader } from '../portable';
 import { PortableAIHelp } from './PortableAIHelp';
 import { useState } from 'react';
 import {
@@ -57,7 +57,7 @@ export function SelectionPopover({
 
   const playSelection = (accent?: 'en-US' | 'en-GB') =>
     ttsEngine.speakSnippet(selection.text, accent, selection);
-  const selectedTranslation = publicDemo && !selection.isSingleWord
+  const selectedTranslation = sampleReader && !selection.isSingleWord
     ? translateSampleSelection(selection, paragraphTranslation || '')
     : null;
 
@@ -148,7 +148,7 @@ export function SelectionPopover({
                     borderColor: 'var(--border-subtle)',
                     color: 'var(--accent-primary)',
                   }}
-                  title={publicDemo ? "播放随刊美音录音" : "美音真人发音（离线自动降级本机语音）"}
+                  title={sampleReader ? "播放随刊美音录音" : "美音真人发音（离线自动降级本机语音）"}
                 >
                   <Volume2 className="w-3 h-3" />
                   <span>美</span>
@@ -163,7 +163,7 @@ export function SelectionPopover({
                     borderColor: 'var(--border-subtle)',
                     color: 'var(--accent-primary)',
                   }}
-                  title={publicDemo ? "播放随刊英音录音" : "英音真人发音（离线自动降级本机语音）"}
+                  title={sampleReader ? "播放随刊英音录音" : "英音真人发音（离线自动降级本机语音）"}
                 >
                   <Volume2 className="w-3 h-3" />
                   <span>英</span>
@@ -353,7 +353,7 @@ export function SelectionPopover({
           className="pt-2 border-t space-y-2"
           style={{ borderColor: 'var(--border-subtle)' }}
         >
-          {sampleReader && !publicDemo && <PortableAIHelp />}
+          {portableReader && <PortableAIHelp />}
           {!sampleReader && !aiResult && !aiLoading && (
             <div className="flex flex-wrap gap-2">
               <button

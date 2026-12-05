@@ -4,7 +4,7 @@
 
 ## Cloudflare Pages
 
-如需 Pages Functions，在自己的 Cloudflare 账号建立 Pages 项目。在 GitHub 新建名为 pages 的 Environment，设置变量 CLOUDFLARE_ACCOUNT_ID 和 CLOUDFLARE_PROJECT_NAME、密钥 CLOUDFLARE_API_TOKEN（仅授予目标账号所需 Pages 部署权限）。在默认分支手动运行 Deploy reviewed edition。工作流部署该分支已提交的静态内容与 frontend/functions。请在启用实时服务前在自己的 Pages 环境配置服务端密钥及 ACCESS_PASSCODE。
+如需 Pages Functions，在自己的 Cloudflare 账号建立 Pages 项目。在 GitHub 新建名为 pages 的 Environment，设置变量 CLOUDFLARE_ACCOUNT_ID 和 CLOUDFLARE_PROJECT_NAME、密钥 CLOUDFLARE_API_TOKEN（仅授予目标账号所需 Pages 部署权限）。在默认分支手动运行 Deploy reviewed edition。工作流使用默认构建模式，部署该分支的静态内容与 frontend/functions。README 的 --mode demo 用于纯静态样刊体验；如需实时 AI，请用默认构建并配置自己的服务端。请在启用实时服务前在自己的 Pages 环境配置服务端密钥及 ACCESS_PASSCODE。
 
 ## 可选出刊
 

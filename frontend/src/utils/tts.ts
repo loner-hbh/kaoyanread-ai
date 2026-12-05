@@ -1,4 +1,4 @@
-import { publicDemo } from '../portable';
+import { sampleReader } from '../portable';
 import { sampleAudioUrl, type SampleSelection } from './demoReading';
 /**
  * Dual-Engine Cross-Platform Bulletproof TTS Engine
@@ -336,7 +336,7 @@ class KaoyanTTSEngine {
 
   /** Determine which engine should handle article/sentence playback right now. */
   private resolveActiveEngine(): ActiveEngine {
-    if (publicDemo) return 'cloud_mp3';
+    if (sampleReader) return 'cloud_mp3';
     if (this.engineMode === 'cloud_mp3') return 'cloud_mp3';
     if (this.engineMode === 'webspeech') {
       // Even in manual webspeech mode, if browser has zero speechSynthesis, fall back to cloud
@@ -424,7 +424,7 @@ class KaoyanTTSEngine {
 
   /** Fetch (or retrieve from LRU cache) a Cloud MP3 Blob URL from `/api/tts`. */
   private fetchCloudMp3Url(text: string, accent: AccentMode): Promise<string> {
-    if (publicDemo) {
+    if (sampleReader) {
       const url = sampleAudioUrl(text, accent);
       return url ? Promise.resolve(url) : Promise.reject(new Error('未找到随刊录音'));
     }
@@ -485,7 +485,7 @@ class KaoyanTTSEngine {
   }
 
   private prefetchNextCloudChunk(): void {
-    if (publicDemo) return;
+    if (sampleReader) return;
     const cur = this.queue[this.cursor];
     if (!cur) return;
     let nextIdx = this.cursor + 1;
@@ -593,7 +593,7 @@ class KaoyanTTSEngine {
         ? this.activeVoice || this.getCandidateVoices(this.accent)[0] || null
         : null;
 
-    const voiceName = publicDemo ? (this.accent === 'en-GB' ? '随刊英音录音' : '随刊美音录音') :
+    const voiceName = sampleReader ? (this.accent === 'en-GB' ? '随刊英音录音' : '随刊美音录音') :
       activeEngine === 'cloud_mp3'
         ? this.accent === 'en-GB'
           ? '云端标准英音 MP3'
@@ -699,7 +699,7 @@ class KaoyanTTSEngine {
     this.snippetToken += 1;
     const mySnippetToken = this.snippetToken;
 
-    if (publicDemo) {
+    if (sampleReader) {
       this.stopSnippetAudio();
       const url = sampleAudioUrl(clean, useAccent, selection);
       if (!url) return;
@@ -909,7 +909,7 @@ class KaoyanTTSEngine {
 
     const chunks: QueueChunk[] = [];
     for (const p of paragraphs) {
-      for (const piece of (publicDemo ? [p.en_text] : splitParagraphIntoChunks(p.en_text, 180))) {
+      for (const piece of (sampleReader ? [p.en_text] : splitParagraphIntoChunks(p.en_text, 180))) {
         chunks.push({ paraSeq: p.seq_no, text: piece });
       }
     }

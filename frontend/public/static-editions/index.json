@@ -1,0 +1,14 @@
+{
+  "updated_at": "2026-12-05T00:00:00Z",
+  "editions": [
+    {
+      "id": 1,
+      "edition_date": "2026-12-05",
+      "published_at": "2026-12-05T00:00:00Z",
+      "status": "published",
+      "provider_used": "original",
+      "source_fetched_count": 0,
+      "article_count": 1
+    }
+  ]
+}

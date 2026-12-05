@@ -1,0 +1,138 @@
+{
+  "edition_date": "2026-12-05",
+  "published_at": "2026-12-05T00:00:00Z",
+  "status": "published",
+  "provider_used": "original",
+  "source_fetched_count": 0,
+  "article_count": 1,
+  "articles": [
+    {
+      "id": 1,
+      "display_order": 0,
+      "title": "What Should a Library Count?",
+      "title_zh": "图书馆该数什么？",
+      "source_name": "KaoyanRead 原创样刊",
+      "source_url": "/library-reading.txt",
+      "published_source_at": null,
+      "category": "社会文化",
+      "tier": "intensive",
+      "fit_exam1": 4,
+      "fit_exam2": 4,
+      "difficulty": 3,
+      "word_count": 165,
+      "read_minutes": 2,
+      "editorial_note": "练习区分总数与比例。阅读第三段时，先找出主句 A library ... may have protected its shelves，再看 that 引导的定语从句如何限定主语。",
+      "structure_summary": "先用逾期总数提出质疑，再用借阅基数解释表象，最后提出可比较的指标。参考摘要：The board learns to judge the policy by both the share of books returned on time and the readers it brings back.",
+      "full_translation": "镇图书馆取消逾期罚款时，理事会预计会有更多书遗失。六个月后，逾期图书的数量上升了。下次开会时，一位理事指着这个数字，认为它证明新规失败了。\n\n馆员请理事会再数一数已经还回来的书。有几位读者把书留在家里好几年，这次终于来还了。与此同时，开始借书的家庭也增多了。因此，即使每次借出的书按时归还的可能性提高，逾期书的总数仍可能上升，因为借阅总量也增大了。\n\n为了评价新规，理事会决定用相同长度的时间跟踪各月借出的书，比较其中按期归还的比例。他们还决定统计有多少老读者重新走进图书馆。如果一家图书馆靠让担心受罚的读者望而却步来收回每一本书，它或许保住了藏书，却牺牲了办馆的初衷。",
+      "paragraphs": [
+        {
+          "seq_no": 0,
+          "en_text": "When a town library stopped charging late fees, its board expected more books to go missing. After six months, the number of overdue books had risen. At the next meeting, one member pointed to that figure as proof that the change had failed.",
+          "zh_text": "镇图书馆取消逾期罚款时，理事会预计会有更多书遗失。六个月后，逾期图书的数量上升了。下次开会时，一位理事指着这个数字，认为它证明新规失败了。"
+        },
+        {
+          "seq_no": 1,
+          "en_text": "The librarian asked the board to count something else: the books that had come back. Several readers who had kept a book for years had finally returned it. Meanwhile, more families had begun to borrow books. A larger pile of overdue books could therefore reflect a larger pool of loans, even if each loan was more likely to come back on time.",
+          "zh_text": "馆员请理事会再数一数已经还回来的书。有几位读者把书留在家里好几年，这次终于来还了。与此同时，开始借书的家庭也增多了。因此，即使每次借出的书按时归还的可能性提高，逾期书的总数仍可能上升，因为借阅总量也增大了。"
+        },
+        {
+          "seq_no": 2,
+          "en_text": "To judge the policy, the board agreed to follow each month's loans for the same length of time and compare the share returned by the deadline. It also decided to count how many former readers came back. A library that gets every book back by keeping worried readers away may have protected its shelves at the expense of its purpose.",
+          "zh_text": "为了评价新规，理事会决定用相同长度的时间跟踪各月借出的书，比较其中按期归还的比例。他们还决定统计有多少老读者重新走进图书馆。如果一家图书馆靠让担心受罚的读者望而却步来收回每一本书，它或许保住了藏书，却牺牲了办馆的初衷。"
+        }
+      ],
+      "vocab_items": [
+        {
+          "lemma": "figure",
+          "dict_meaning": "数字；统计量",
+          "context_meaning": "理事所引用的逾期图书总数",
+          "exam_level": "样刊选词",
+          "pos": "n.",
+          "surface_forms": [
+            "figure"
+          ],
+          "article_count": 1,
+          "paragraph_seqs": [
+            0
+          ],
+          "is_polysemy": false,
+          "context_note": "",
+          "real_exam_freq": 0,
+          "corpus_freq_rank": "",
+          "phonetic": ""
+        },
+        {
+          "lemma": "reflect",
+          "dict_meaning": "反映",
+          "context_meaning": "总数的变化可能反映借阅规模的变化",
+          "exam_level": "样刊选词",
+          "pos": "v.",
+          "surface_forms": [
+            "reflect"
+          ],
+          "article_count": 1,
+          "paragraph_seqs": [
+            1
+          ],
+          "is_polysemy": false,
+          "context_note": "",
+          "real_exam_freq": 0,
+          "corpus_freq_rank": "",
+          "phonetic": ""
+        },
+        {
+          "lemma": "share",
+          "dict_meaning": "比例",
+          "context_meaning": "按期归还量占同期借阅量的比例",
+          "exam_level": "样刊选词",
+          "pos": "n.",
+          "surface_forms": [
+            "share"
+          ],
+          "article_count": 1,
+          "paragraph_seqs": [
+            2
+          ],
+          "is_polysemy": true,
+          "context_note": "这里的 share 是名词，分母是同一时期借出的书。",
+          "real_exam_freq": 0,
+          "corpus_freq_rank": "",
+          "phonetic": ""
+        },
+        {
+          "lemma": "purpose",
+          "dict_meaning": "宗旨；目的",
+          "context_meaning": "图书馆让人们愿意阅读的办馆宗旨",
+          "exam_level": "样刊选词",
+          "pos": "n.",
+          "surface_forms": [
+            "purpose"
+          ],
+          "article_count": 1,
+          "paragraph_seqs": [
+            2
+          ],
+          "is_polysemy": false,
+          "context_note": "",
+          "real_exam_freq": 0,
+          "corpus_freq_rank": "",
+          "phonetic": ""
+        }
+      ],
+      "expressions": [
+        {
+          "expression": "at the expense of",
+          "meaning_zh": "以牺牲……为代价",
+          "usage_type": "writing_upgrade",
+          "writing_tip": "用于说明一种看似有利的结果伴随的代价。",
+          "paragraph_seq": 2,
+          "example_sentence": "A library that gets every book back by keeping worried readers away may have protected its shelves at the expense of its purpose."
+        }
+      ]
+    }
+  ],
+  "word_lexicon": {
+    "lemmas": {},
+    "entries": {}
+  }
+}

@@ -1,0 +1,27 @@
+name: Generate edition artifact
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r backend/requirements.txt
+      - name: Generate with configured free-tier project
+        working-directory: backend
+        env:
+          LLM_PROVIDER: gemini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TZ: Asia/Shanghai
+        run: |
+          test -n "$GEMINI_API_KEY"
+          python -m app.cli run-daily
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editions-for-review
+          path: data/editions/
+          retention-days: 3

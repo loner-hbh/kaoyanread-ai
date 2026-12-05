@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="paper"] {
+  --bg-app: #f7f5f0;
+  --bg-surface: #fdfcf9;
+  --bg-elevated: #ffffff;
+  --bg-muted: #efeae0;
+  --border-subtle: #e5dfd2;
+  --border-strong: #d3cab9;
+  --text-primary: #1c1b18;
+  --text-secondary: #58534a;
+  --text-muted: #847d72;
+  --accent-primary: #1e3a5f;
+  --accent-primary-soft: #e7eef6;
+  --accent-amber: #b45309;
+  --accent-amber-soft: #fef3c7;
+  --accent-emerald: #15803d;
+  --accent-emerald-soft: #dcfce7;
+  --highlight-vocab: rgba(30, 58, 95, 0.12);
+  --highlight-polysemy: rgba(217, 119, 6, 0.22);
+  --highlight-focus: rgba(217, 119, 6, 0.35);
+}
+
+[data-theme="sepia"] {
+  --bg-app: #efe5d1;
+  --bg-surface: #f7efdf;
+  --bg-elevated: #fbf6ea;
+  --bg-muted: #e5d8be;
+  --border-subtle: #dacbb0;
+  --border-strong: #c5b291;
+  --text-primary: #2b2319;
+  --text-secondary: #5d4f3d;
+  --text-muted: #85745f;
+  --accent-primary: #7c3f1c;
+  --accent-primary-soft: #ede0ce;
+  --accent-amber: #b45309;
+  --accent-amber-soft: #f7e4bc;
+  --accent-emerald: #1f6f43;
+  --accent-emerald-soft: #d9ebd8;
+  --highlight-vocab: rgba(124, 63, 28, 0.13);
+  --highlight-polysemy: rgba(180, 83, 9, 0.24);
+  --highlight-focus: rgba(180, 83, 9, 0.36);
+}
+
+[data-theme="dark"] {
+  --bg-app: #121417;
+  --bg-surface: #181b20;
+  --bg-elevated: #20242b;
+  --bg-muted: #252a32;
+  --border-subtle: #2c313b;
+  --border-strong: #3c4350;
+  --text-primary: #e7e5de;
+  --text-secondary: #a8a69e;
+  --text-muted: #787771;
+  --accent-primary: #7ab3ef;
+  --accent-primary-soft: rgba(122, 179, 239, 0.14);
+  --accent-amber: #f59e0b;
+  --accent-amber-soft: rgba(245, 158, 11, 0.16);
+  --accent-emerald: #4ade80;
+  --accent-emerald-soft: rgba(74, 222, 128, 0.15);
+  --highlight-vocab: rgba(122, 179, 239, 0.18);
+  --highlight-polysemy: rgba(245, 158, 11, 0.25);
+  --highlight-focus: rgba(245, 158, 11, 0.42);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Isolated iOS/iPadOS scroll panes: smooth momentum inside, zero whole-page rubber-banding */
+.scroll-pane {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+.no-drag-chrome {
+  touch-action: none;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.font-editorial {
+  font-family: "Georgia", "Cambria", "Times New Roman", "Noto Serif", serif;
+}
+
+.reading-scale-sm {
+  --reader-font-size: 1.0rem;
+  --reader-line-height: 1.78;
+}
+
+.reading-scale-md {
+  --reader-font-size: 1.11rem;
+  --reader-line-height: 1.84;
+}
+
+.reading-scale-lg {
+  --reader-font-size: 1.24rem;
+  --reader-line-height: 1.88;
+}
+
+.reading-paragraph {
+  font-family: "Georgia", "Cambria", "Times New Roman", serif;
+  font-size: var(--reader-font-size, 1.11rem);
+  line-height: var(--reader-line-height, 1.84);
+  letter-spacing: 0.005em;
+  text-wrap: pretty;
+  hanging-punctuation: first allow-end;
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+.reading-subheading {
+  font-family: "Georgia", "Cambria", "Times New Roman", serif;
+  font-size: calc(var(--reader-font-size, 1.11rem) * 1.14);
+  line-height: 1.42;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+.reading-blockquote {
+  font-family: "Georgia", "Cambria", "Times New Roman", serif;
+  font-size: calc(var(--reader-font-size, 1.11rem) * 0.98);
+  line-height: 1.78;
+  font-style: italic;
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+/* Editorial magazine-grade text selection (no harsh hard-blue inverted text) */
+[data-theme="paper"] .reading-selectable ::selection,
+[data-theme="paper"] .reading-selectable::selection {
+  background-color: rgba(30, 58, 95, 0.2);
+  color: inherit;
+}
+
+[data-theme="sepia"] .reading-selectable ::selection,
+[data-theme="sepia"] .reading-selectable::selection {
+  background-color: rgba(180, 83, 9, 0.22);
+  color: inherit;
+}
+
+[data-theme="dark"] .reading-selectable ::selection,
+[data-theme="dark"] .reading-selectable::selection {
+  background-color: rgba(122, 179, 239, 0.3);
+  color: #ffffff;
+}
+
+/* Zero horizontal padding eliminates 1px white vertical seams across multi-word selection */
+.word-token {
+  cursor: pointer;
+  padding: 1px 0;
+  -webkit-user-select: text;
+  user-select: text;
+  transition: background-color 120ms ease;
+}
+
+.word-token:hover {
+  background-color: var(--accent-primary-soft);
+}
+
+.word-token-vocab {
+  background-color: var(--highlight-vocab);
+  border-bottom: 1.5px dashed var(--accent-primary);
+}
+
+.word-token-polysemy {
+  background-color: var(--highlight-polysemy);
+  border-bottom: 2px solid var(--accent-amber);
+}
+
+/* Seamless highlighter stroke across both words and spaces in range-select mode */
+.range-hl {
+  background-color: var(--accent-amber-soft);
+  border-bottom: 2px solid var(--accent-amber);
+  padding: 1px 0;
+}
+
+.range-hl-start {
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+.range-hl-end {
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 var(--highlight-focus);
+    background-color: var(--highlight-focus);
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+.para-flash {
+  animation: pulseRing 1.4s ease-out;
+  border-radius: 10px;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}

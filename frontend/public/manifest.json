@@ -1,0 +1,17 @@
+{
+  "name": "KaoyanRead AI · 考研外刊精读",
+  "short_name": "KaoyanRead",
+  "description": "AI 驱动的考研英语（一/二）外刊精读、划词查词与地道表达积累工作台",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F4",
+  "theme_color": "#1E3A5F",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

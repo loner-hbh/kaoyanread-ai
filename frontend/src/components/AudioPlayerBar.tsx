@@ -1,3 +1,4 @@
+import { publicDemo } from '../portable';
 import { useState } from 'react';
 import {
   AlertCircle,
@@ -410,7 +411,7 @@ export function AudioPlayerBar({ ttsState, hasBottomConflict }: AudioPlayerBarPr
         </button>
 
         {/* Engine / Voice Picker Toggle */}
-        <button
+        {!publicDemo && <button
           onClick={() => setVoiceMenuOpen((v) => !v)}
           className="relative p-1.5 rounded-lg border cursor-pointer shrink-0"
           style={{
@@ -432,7 +433,7 @@ export function AudioPlayerBar({ ttsState, hasBottomConflict }: AudioPlayerBarPr
               style={{ backgroundColor: 'var(--accent-amber)' }}
             />
           )}
-        </button>
+        </button>}
 
         {/* Stop / Close */}
         <button

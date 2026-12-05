@@ -1,3 +1,4 @@
+import { publicDemo } from '../portable';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ALargeSmall,
@@ -163,7 +164,7 @@ function snapRangeToWordBounds(range: Range, paragraphText: string): { text: str
   const endEl = getTokenEl(range.endContainer);
   if (!startEl || !endEl) {
     const fallback = range.toString().trim();
-    return fallback ? { text: fallback, startOffset: 0 } : null;
+    return fallback ? { text: fallback, startOffset: Math.max(0, paragraphText.indexOf(fallback)) } : null;
   }
 
   let s = Number(startEl.dataset.tokStart) + range.startOffset;
@@ -409,6 +410,7 @@ export function ReaderPane({
           text: finalText,
           paragraphSeq: seqNo,
           paragraphText: cleanText,
+          startOffset: snapped?.startOffset,
           contextSentence: extractContainingSentence(cleanText, snapped?.startOffset ?? 0),
           rect: { top: rect.top, left: rect.left, bottom: rect.bottom, width: rect.width },
           isSingleWord: wordCount === 1,
@@ -529,6 +531,7 @@ export function ReaderPane({
       text: finalText,
       paragraphSeq: seqNo,
       paragraphText,
+      startOffset: snapped?.startOffset,
       contextSentence: extractContainingSentence(paragraphText, snapped?.startOffset ?? 0),
       rect: { top: rect.top, left: rect.left, bottom: rect.bottom, width: rect.width },
       isSingleWord: wordCount === 1,
@@ -585,6 +588,7 @@ export function ReaderPane({
       text: clean,
       paragraphSeq: seqNo,
       paragraphText,
+      startOffset: piece.start,
       contextSentence: extractContainingSentence(paragraphText, piece.start),
       rect: { top: rect.top, left: rect.left, bottom: rect.bottom, width: rect.width },
       isSingleWord: true,
@@ -598,6 +602,7 @@ export function ReaderPane({
       text: activeRangeDetails.text,
       paragraphSeq: activeRangeDetails.seqNo,
       paragraphText: activeRangeDetails.paragraphText,
+      startOffset: activeRangeDetails.startOffset,
       contextSentence: extractContainingSentence(
         activeRangeDetails.paragraphText,
         activeRangeDetails.startOffset
@@ -658,7 +663,7 @@ export function ReaderPane({
           onClick={(e) => handleWordClick(e, piece, seqNo, text)}
           title={
             rangeSelectMode
-              ? '轻点自由扩展或微调连选范围，选完点底部「AI 精解」'
+              ? '轻点自由扩展或微调连选范围，选完点底部按钮查看释义'
               : hit
               ? `${hit.lemma} · ${hit.context_meaning}${hit.is_polysemy ? ' (熟词僻义)' : ''}`
               : '点击查词'
@@ -895,7 +900,7 @@ export function ReaderPane({
               borderColor: rangeSelectMode ? 'var(--accent-amber)' : 'var(--border-subtle)',
               color: rangeSelectMode ? 'var(--accent-amber)' : 'var(--text-secondary)',
             }}
-            title="无限自由连选模式：依次点选或跳点首尾词，选完后点底部按钮 AI 精解"
+            title="依次点选或跳点首尾词，选完后点底部按钮查看释义"
           >
             <TextSelect className="w-3.5 h-3.5 shrink-0" />
             <span>{rangeSelectMode ? '退出连选' : '连选短语'}</span>
@@ -962,8 +967,8 @@ export function ReaderPane({
         >
           <span>
             {activeRangeDetails
-              ? `已无缝高亮 ${activeRangeDetails.wordCount} 词：可继续点击前后任意词扩展范围（不限词数），选好后点底部「AI 精解」`
-              : '自由连选模式已开启：可逐词连点，或直接点起点词与终点词（不限词数），选满意后点底部「AI 精解」'}
+              ? `已无缝高亮 ${activeRangeDetails.wordCount} 词：可继续点击前后任意词扩展范围（不限词数），选好后点底部按钮查看释义`
+              : '自由连选模式已开启：可逐词连点，或直接点起点词与终点词（不限词数），选好后点底部按钮查看释义'}
           </span>
           <button
             onClick={() => setRangeSelectMode(false)}
@@ -1077,7 +1082,7 @@ export function ReaderPane({
             )}
 
             <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-              提示：轻点单词秒查词典与考频（弹窗内可一键「AI 拆解所在整句」）；多词精解可鼠标拖选，或在 iPad 开启顶部「连选短语」自由点选任意长度短语。
+              {publicDemo ? '轻点单词查看文中义；拖选短语或句子查看译文。点段落左侧的喇叭可从该段开始朗读。' : '提示：轻点单词秒查词典与考频（弹窗内可一键「AI 拆解所在整句」）；多词精解可鼠标拖选，或在 iPad 开启顶部「连选短语」自由点选任意长度短语。'}
             </div>
           </header>
 
@@ -1546,7 +1551,7 @@ export function ReaderPane({
             }}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>{activeRangeDetails.wordCount === 1 ? '查词 / 精解' : 'AI 精解'}</span>
+            <span>{activeRangeDetails.wordCount === 1 ? '查词' : publicDemo ? '查看译文' : 'AI 精解'}</span>
           </button>
           <button
             onClick={() => setSelectedRange(null)}
@@ -1587,7 +1592,7 @@ export function ReaderPane({
             <Sparkles className="w-3.5 h-3.5" />
             <span>
               {pendingWordCount > 1
-                ? `AI 精解所选内容（${pendingWordCount} 词）`
+                ? `${publicDemo ? "查看译文" : "AI 精解所选内容"}（${pendingWordCount} 词）`
                 : `查词 / 精解 “${pendingTouchSel.text}”`}
             </span>
           </button>

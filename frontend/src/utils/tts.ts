@@ -1,3 +1,5 @@
+import { publicDemo } from '../portable';
+import { sampleAudioUrl, type SampleSelection } from './demoReading';
 /**
  * Dual-Engine Cross-Platform Bulletproof TTS Engine
  *
@@ -334,6 +336,7 @@ class KaoyanTTSEngine {
 
   /** Determine which engine should handle article/sentence playback right now. */
   private resolveActiveEngine(): ActiveEngine {
+    if (publicDemo) return 'cloud_mp3';
     if (this.engineMode === 'cloud_mp3') return 'cloud_mp3';
     if (this.engineMode === 'webspeech') {
       // Even in manual webspeech mode, if browser has zero speechSynthesis, fall back to cloud
@@ -421,6 +424,10 @@ class KaoyanTTSEngine {
 
   /** Fetch (or retrieve from LRU cache) a Cloud MP3 Blob URL from `/api/tts`. */
   private fetchCloudMp3Url(text: string, accent: AccentMode): Promise<string> {
+    if (publicDemo) {
+      const url = sampleAudioUrl(text, accent);
+      return url ? Promise.resolve(url) : Promise.reject(new Error('未找到随刊录音'));
+    }
     const clean = text.replace(/\s+/g, ' ').trim();
     const key = `${accent}::${clean}`;
 
@@ -478,6 +485,7 @@ class KaoyanTTSEngine {
   }
 
   private prefetchNextCloudChunk(): void {
+    if (publicDemo) return;
     const cur = this.queue[this.cursor];
     if (!cur) return;
     let nextIdx = this.cursor + 1;
@@ -585,7 +593,7 @@ class KaoyanTTSEngine {
         ? this.activeVoice || this.getCandidateVoices(this.accent)[0] || null
         : null;
 
-    const voiceName =
+    const voiceName = publicDemo ? (this.accent === 'en-GB' ? '随刊英音录音' : '随刊美音录音') :
       activeEngine === 'cloud_mp3'
         ? this.accent === 'en-GB'
           ? '云端标准英音 MP3'
@@ -672,7 +680,7 @@ class KaoyanTTSEngine {
   /**
    * Instantly pronounce a word, short phrase, selected sentence, or AI model summary.
    */
-  speakSnippet(text: string, accentOverride?: AccentMode): void {
+  speakSnippet(text: string, accentOverride?: AccentMode, selection?: SampleSelection): void {
     const clean = text.replace(/\s+/g, ' ').trim();
     if (!clean) return;
 
@@ -691,6 +699,21 @@ class KaoyanTTSEngine {
     this.snippetToken += 1;
     const mySnippetToken = this.snippetToken;
 
+    if (publicDemo) {
+      this.stopSnippetAudio();
+      const url = sampleAudioUrl(clean, useAccent, selection);
+      if (!url) return;
+      const audio = new Audio(url);
+      this.snippetAudio = audio;
+      audio.playbackRate = this.rate;
+      audio.play().catch(() => {
+        if (mySnippetToken === this.snippetToken) {
+          this.statusNotice = '随刊录音播放失败，请重新点击朗读。';
+          this.emit();
+        }
+      });
+      return;
+    }
     // 1. Short words & phrases (<= 5 words): Real-human dictionary MP3 first!
     const shortPhrase = isShortDictionaryPhrase(clean);
     if (shortPhrase && this.audioSupported) {
@@ -886,7 +909,7 @@ class KaoyanTTSEngine {
 
     const chunks: QueueChunk[] = [];
     for (const p of paragraphs) {
-      for (const piece of splitParagraphIntoChunks(p.en_text, 180)) {
+      for (const piece of (publicDemo ? [p.en_text] : splitParagraphIntoChunks(p.en_text, 180))) {
         chunks.push({ paraSeq: p.seq_no, text: piece });
       }
     }

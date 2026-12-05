@@ -535,6 +535,7 @@ export function App() {
 
       <SelectionPopover
         selection={selection}
+        paragraphTranslation={articleDetail?.paragraphs.find(p => p.seq_no === selection?.paragraphSeq)?.zh_text}
         localResult={localResult}
         localLoading={localLoading}
         aiResult={aiResult}

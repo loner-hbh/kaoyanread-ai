@@ -1,4 +1,5 @@
-import { sampleReader } from '../portable';
+import { translateSampleSelection } from '../utils/demoReading';
+import { publicDemo, sampleReader } from '../portable';
 import { PortableAIHelp } from './PortableAIHelp';
 import { useState } from 'react';
 import {
@@ -19,6 +20,7 @@ export interface ActiveSelection {
   text: string;
   paragraphSeq: number;
   paragraphText: string;
+  startOffset?: number;
   contextSentence?: string;
   rect: { top: number; left: number; bottom: number; width: number };
   isSingleWord: boolean;
@@ -26,6 +28,7 @@ export interface ActiveSelection {
 
 interface SelectionPopoverProps {
   selection: ActiveSelection | null;
+  paragraphTranslation?: string;
   localResult: LocalLookupResult | null;
   localLoading: boolean;
   aiResult: AILookupResult | null;
@@ -38,6 +41,7 @@ interface SelectionPopoverProps {
 
 export function SelectionPopover({
   selection,
+  paragraphTranslation,
   localResult,
   localLoading,
   aiResult,
@@ -50,6 +54,12 @@ export function SelectionPopover({
   const [copied, setCopied] = useState(false);
 
   if (!selection) return null;
+
+  const playSelection = (accent?: 'en-US' | 'en-GB') =>
+    ttsEngine.speakSnippet(selection.text, accent, selection);
+  const selectedTranslation = publicDemo && !selection.isSingleWord
+    ? translateSampleSelection(selection, paragraphTranslation || '')
+    : null;
 
   // Treat both narrow phones AND coarse-pointer touch tablets (iPad landscape/portrait)
   // as bottom-sheet presentation so we never collide with iPadOS Safari's native selection bar.
@@ -130,7 +140,7 @@ export function SelectionPopover({
               <div className="inline-flex items-center gap-1">
                 <button
                   onClick={() =>
-                    ttsEngine.speakSnippet(localResult?.lemma || selection.text, 'en-US')
+                    playSelection('en-US')
                   }
                   className="inline-flex items-center gap-0.5 text-[11px] px-1.5 py-0.5 rounded-md border cursor-pointer hover:opacity-80"
                   style={{
@@ -138,14 +148,14 @@ export function SelectionPopover({
                     borderColor: 'var(--border-subtle)',
                     color: 'var(--accent-primary)',
                   }}
-                  title="美音真人发音（离线自动降级本机语音）"
+                  title={publicDemo ? "播放随刊美音录音" : "美音真人发音（离线自动降级本机语音）"}
                 >
                   <Volume2 className="w-3 h-3" />
                   <span>美</span>
                 </button>
                 <button
                   onClick={() =>
-                    ttsEngine.speakSnippet(localResult?.lemma || selection.text, 'en-GB')
+                    playSelection('en-GB')
                   }
                   className="inline-flex items-center gap-0.5 text-[11px] px-1.5 py-0.5 rounded-md border cursor-pointer hover:opacity-80"
                   style={{
@@ -153,7 +163,7 @@ export function SelectionPopover({
                     borderColor: 'var(--border-subtle)',
                     color: 'var(--accent-primary)',
                   }}
-                  title="英音真人发音（离线自动降级本机语音）"
+                  title={publicDemo ? "播放随刊英音录音" : "英音真人发音（离线自动降级本机语音）"}
                 >
                   <Volume2 className="w-3 h-3" />
                   <span>英</span>
@@ -175,7 +185,7 @@ export function SelectionPopover({
                 共 {wordCount} 词
               </span>
               <button
-                onClick={() => ttsEngine.speakSnippet(selection.text)}
+                onClick={() => playSelection()}
                 className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md border cursor-pointer hover:opacity-80"
                 style={{
                   backgroundColor: 'var(--bg-surface)',
@@ -254,6 +264,14 @@ export function SelectionPopover({
           >
             “{selection.text}”
           </blockquote>
+        )}
+
+        {selectedTranslation && (
+          <div className="space-y-2 text-sm">
+            {selectedTranslation.phrase && <p><strong>短语释义</strong>　{selectedTranslation.phrase}</p>}
+            <strong className="text-xs">所在句译文</strong>
+            {selectedTranslation.sentences.map((sentence, i) => <p key={i}>{sentence}</p>)}
+          </div>
         )}
 
         {/* Local Dictionary Instant Result */}
@@ -335,7 +353,7 @@ export function SelectionPopover({
           className="pt-2 border-t space-y-2"
           style={{ borderColor: 'var(--border-subtle)' }}
         >
-          {sampleReader && <PortableAIHelp />}
+          {sampleReader && !publicDemo && <PortableAIHelp />}
           {!sampleReader && !aiResult && !aiLoading && (
             <div className="flex flex-wrap gap-2">
               <button

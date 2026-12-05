@@ -64,6 +64,7 @@ interface StaticEditionRaw {
   published_at: string | null;
   articles: StaticArticleRaw[];
   word_lexicon?: {
+    source?: string;
     lemmas: Record<string, string>;
     entries: Record<string, StaticLexiconEntry>;
   };
@@ -350,7 +351,7 @@ function lookupStaticLocal(payload: {
     query: payload.text.trim(),
     lemma: artVocab?.lemma || lemma,
     found,
-    provider: entry ? 'ecdict_embedded_slice' : artVocab ? 'article_vocab' : 'none',
+    provider: entry ? (lex?.source === 'original_sample' ? '原创样刊词义' : 'ecdict_embedded_slice') : artVocab ? 'article_vocab' : 'none',
     phonetic: entry?.ph || artVocab?.phonetic || '',
     pos: entry?.pos || artVocab?.pos || '',
     translation_zh: entry?.zh || artVocab?.dict_meaning || artVocab?.context_meaning || '',

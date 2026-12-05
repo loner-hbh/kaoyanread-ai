@@ -1,4 +1,4 @@
-import { portableReader } from '../portable';
+import { sampleReader } from '../portable';
 import { PortableAIHelp } from './PortableAIHelp';
 import { useEffect, useMemo, useState } from 'react';
 import {
@@ -142,7 +142,7 @@ export function SummaryCheckCard({ article, examType }: SummaryCheckCardProps) {
     }
   };
 
-  if (portableReader) {
+  if (sampleReader) {
     return (
       <section id="summary-check-section" className="mt-12 pt-8 border-t space-y-2">
         <h2 className="text-base font-bold">读后主旨总结</h2>

@@ -1,4 +1,4 @@
-import { portableReader } from './portable';
+import { sampleReader } from './portable';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api, getSavedPasscode, setSavedPasscode } from './api/client';
 import { ArticleSidebar } from './components/ArticleSidebar';
@@ -188,7 +188,7 @@ export function App() {
         } finally {
           setLocalLoading(false);
         }
-      } else if (!portableReader) {
+      } else if (!sampleReader) {
         // Automatically trigger contextual AI lookup for multi-word phrases / sentences
         setAiLoading(true);
         try {

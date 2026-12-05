@@ -1,4 +1,4 @@
-import { portableReader } from '../portable';
+import { portableReader, publicDemo } from '../portable';
 import { useEffect, useState } from 'react';
 import {
   AlertTriangle,
@@ -131,7 +131,7 @@ export function HelpGuideModal({ open, onClose, isCloudMode }: HelpGuideModalPro
           {tab === 'workflow' && (
             <div className="space-y-3">
               <p style={{ color: 'var(--text-secondary)' }}>
-                {portableReader && 'Windows 免安装版可离线阅读。保持启动窗口开启；使用同一浏览器可保留已读标记。实时 AI 需另行配置。'}开源版附一篇原创样刊。先读完第一段，再点选 figure 查看它指代的数字；读完末段后，对照结构分析中的参考摘要。
+                {portableReader && 'Windows 免安装版可离线阅读。保持启动窗口开启；使用同一浏览器可保留已读标记。实时 AI 需另行配置。'}{publicDemo ? '公开试读：' : '开源版附一篇原创样刊。'}先读完第一段，再点选 figure 查看它指代的数字；读完末段后，对照结构分析中的参考摘要。
               </p>
 
               {[

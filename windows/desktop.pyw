@@ -2,6 +2,7 @@
 import ctypes
 import json
 import os
+from datetime import date
 from pathlib import Path
 from queue import Empty, Queue
 import socket
@@ -167,9 +168,21 @@ class Workbench:
         if not file:
             return
 
+        try:
+            payload = json.loads(Path(file).read_text(encoding="utf-8-sig"))
+            day = date.fromisoformat(payload["edition_date"]).isoformat()
+            existing = httpx.get(f"{URL}/api/editions/{day}", trust_env=False, timeout=3)
+            if existing.is_success and not messagebox.askyesno(
+                    "替换已有期刊", f"{day} 已有一期。继续导入会替换该期文章和阅读状态。继续吗？"):
+                return
+            if existing.status_code != 404:
+                existing.raise_for_status()
+        except (ValueError, KeyError, TypeError, OSError, httpx.HTTPError) as exc:
+            self.status.set(f"无法导入期刊：{exc}")
+            return
+
         def upload():
-            response = httpx.post(URL + "/api/editions/import", json=json.loads(
-                Path(file).read_text(encoding="utf-8-sig")), timeout=60, trust_env=False)
+            response = httpx.post(URL + "/api/editions/import", json=payload, timeout=60, trust_env=False)
             response.raise_for_status()
         self.task(upload, "期刊已导入。刷新阅读页面即可切换期次。")
 

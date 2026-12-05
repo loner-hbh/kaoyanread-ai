@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -22,6 +23,41 @@ def request(path, payload=None):
     data = json.dumps(payload).encode() if payload is not None else None
     with urlopen(Request(URL + path, data=data, headers={"Content-Type": "application/json"}), timeout=10) as r:
         return r.read()
+
+
+def verify_launcher(app):
+    import tkinter as tk
+    from unittest.mock import patch
+
+    module = runpy.run_path(str(app / "desktop.pyw"))
+    root = tk.Tk()
+    root.withdraw()
+    launcher = module["Workbench"](root)
+
+    def wait_until(predicate):
+        deadline = time.monotonic() + 45
+        while time.monotonic() < deadline:
+            root.update()
+            if predicate():
+                return
+            time.sleep(0.1)
+        raise TimeoutError(launcher.status.get())
+
+    try:
+        wait_until(lambda: launcher.ready)
+        with patch("webbrowser.open") as browser:
+            launcher.read()
+            browser.assert_called_once_with(URL)
+        launcher.save()
+        wait_until(lambda: launcher.ready)
+        source = str(app / "data/editions/2026-12-05.json")
+        with patch("tkinter.filedialog.askopenfilename", return_value=source), patch(
+                "tkinter.messagebox.askyesno", return_value=False) as confirm:
+            launcher.import_file()
+            confirm.assert_called_once()
+        check(len(json.loads(request("/api/editions"))) == 2, "Launcher lost edition history.")
+    finally:
+        launcher.close()
 
 
 def main():
@@ -70,6 +106,8 @@ def main():
                         server.stdin.close()
                         server.wait(timeout=30)
                     check(server.returncode == 0, "Unexpected service exit.")
+            subprocess.run([python, str(Path(__file__).resolve()), "--launcher", str(app)],
+                           cwd=root, env=env, timeout=130, check=True)
         finally:
             uninstaller = app / "unins000.exe"
             if uninstaller.exists():
@@ -79,4 +117,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1] == "--launcher":
+        verify_launcher(Path(sys.argv[2]))
+    else:
+        main()

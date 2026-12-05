@@ -1,3 +1,5 @@
+import { portableReader } from '../portable';
+import { PortableAIHelp } from './PortableAIHelp';
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
@@ -140,6 +142,15 @@ export function SummaryCheckCard({ article, examType }: SummaryCheckCardProps) {
     }
   };
 
+  if (portableReader) {
+    return (
+      <section id="summary-check-section" className="mt-12 pt-8 border-t space-y-2">
+        <h2 className="text-base font-bold">读后主旨总结</h2>
+        <p className="text-sm">用两句话概括本文的主张和理由，再对照结构分析中的参考摘要。</p>
+        <PortableAIHelp />
+      </section>
+    );
+  }
   const result = activeAttempt?.result ?? null;
 
   return (

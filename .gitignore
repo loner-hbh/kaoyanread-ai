@@ -38,3 +38,5 @@ Thumbs.db
 !.env.example
 .wrangler/
 data/seed_kaoyan_freq.csv
+
+/release/

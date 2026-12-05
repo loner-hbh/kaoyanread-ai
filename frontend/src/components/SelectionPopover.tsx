@@ -1,3 +1,5 @@
+import { portableReader } from '../portable';
+import { PortableAIHelp } from './PortableAIHelp';
 import { useState } from 'react';
 import {
   AlertTriangle,
@@ -322,7 +324,7 @@ export function SelectionPopover({
               </>
             ) : (
               <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                本地词库未命中该词，可点击下方按钮使用 AI 语境解析。
+                {portableReader ? '随刊词条中没有这个词。' : '本地词库未命中该词，可点击下方按钮使用 AI 语境解析。'}
               </div>
             )}
           </div>
@@ -333,7 +335,8 @@ export function SelectionPopover({
           className="pt-2 border-t space-y-2"
           style={{ borderColor: 'var(--border-subtle)' }}
         >
-          {!aiResult && !aiLoading && (
+          {portableReader && <PortableAIHelp />}
+          {!portableReader && !aiResult && !aiLoading && (
             <div className="flex flex-wrap gap-2">
               <button
                 onClick={onRequestAI}

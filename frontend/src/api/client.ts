@@ -1,3 +1,4 @@
+import { portableReader } from '../portable';
 import type {
   AILookupResult,
   ArticleDetail,
@@ -152,6 +153,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 async function detectRuntimeMode(): Promise<RuntimeMode> {
+  if (portableReader) return 'cloud_static';
   if (!detectedModePromise) {
     detectedModePromise = (async () => {
       try {
@@ -393,6 +395,7 @@ export const api = {
   },
 
   getStatus: async (): Promise<SystemStatus> => {
+    if (portableReader) return staticFallbackStatus();
     const mode = await detectRuntimeMode();
     if (mode === 'local_fastapi') {
       return request<SystemStatus>('/api/settings/status');
